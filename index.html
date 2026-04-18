@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام البلاغات الأمني السريع</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <header>
+            <h1>البلاغ الأمني السريع</h1>
+            <p>نظام الربط المباشر مع الجهات المختصة</p>
+        </header>
+
+        <main id="app-content">
+            <section id="step1" class="step active">
+                <h2>الخطوة 1: البيانات التعريفية</h2>
+                <div class="input-group">
+                    <label>اسم البلاغ</label>
+                    <input type="text" id="reportName" placeholder="مثلاً: بلاغ عن حادث">
+                </div>
+                <div class="input-group">
+                    <label>القبيلة / اللقب</label>
+                    <input type="text" id="lastName" placeholder="أدخل اللقب">
+                </div>
+                <button onclick="nextStep(2)">التالي</button>
+            </section>
+
+            <section id="step2" class="step">
+                <h2>الخطوة 2: تفاصيل الاتصال</h2>
+                <div class="input-group">
+                    <label>الرقم المدني</label>
+                    <input type="number" id="civilId">
+                </div>
+                <div class="input-group">
+                    <label>رقم الهاتف</label>
+                    <input type="tel" id="phone">
+                </div>
+                <div class="input-group">
+                    <label>المكان / الولاية</label>
+                    <input type="text" id="location">
+                </div>
+                <button class="secondary" onclick="nextStep(1)">رجوع</button>
+                <button onclick="nextStep(3)">التالي</button>
+            </section>
+
+            <section id="step3" class="step">
+                <h2>الخطوة 3: الموقع الذكي</h2>
+                <div class="geo-box">
+                    <p>سيصل البلاغ إلى أقرب مركز للجهة المعنية</p>
+                    <button id="get-location" onclick="getLocation()">تحديد موقعي الحالي 📍</button>
+                    <div id="location-status"></div>
+                </div>
+                <button class="secondary" onclick="nextStep(2)">رجوع</button>
+                <button onclick="nextStep(4)">التالي</button>
+            </section>
+
+            <section id="step4" class="step">
+                <h2>الخطوة 4: نوع الطوارئ</h2>
+                <p>اختر نوع الحالة للتبليغ الفوري:</p>
+                <div class="emergency-options">
+                    <div class="card" onclick="selectType('accident')">
+                        <span class="icon">🚗</span>
+                        <h3>حادث</h3>
+                    </div>
+                    <div class="card" onclick="selectType('fire')">
+                        <span class="icon">🔥</span>
+                        <h3>حريق</h3>
+                    </div>
+                </div>
+                <input type="hidden" id="emergencyType">
+                <button id="submit-btn" class="send-btn" onclick="submitReport()">إرسال البلاغ الآن</button>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
