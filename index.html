@@ -3,33 +3,32 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>نظام البلاغات الأمني السريع</title>
+    <title>نظام الطوارئ السريع</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
     <div class="app-container">
         <header>
-            <h1>البلاغ الأمني السريع</h1>
-            <p>نظام الربط المباشر مع الجهات المختصة</p>
+            <h1 class="main-title">نظام البلاغ الفوري</h1>
         </header>
 
         <main id="app-content">
             <section id="step1" class="step active">
-                <h2>الخطوة 1: البيانات التعريفية</h2>
+                <div class="step-indicator">الخطوة 1 من 3</div>
                 <div class="input-group">
-                    <label>اسم البلاغ</label>
-                    <input type="text" id="reportName" placeholder="مثلاً: بلاغ عن حادث">
+                    <label>الاسم الأول</label>
+                    <input type="text" id="firstName" placeholder="أدخل اسمك">
                 </div>
                 <div class="input-group">
-                    <label>القبيلة / اللقب</label>
-                    <input type="text" id="lastName" placeholder="أدخل اللقب">
+                    <label>القبيلة</label>
+                    <input type="text" id="lastName" placeholder="أدخل القبيلة">
                 </div>
-                <button onclick="nextStep(2)">التالي</button>
+                <button class="next-btn" onclick="nextStep(2)">التالي</button>
             </section>
 
             <section id="step2" class="step">
-                <h2>الخطوة 2: تفاصيل الاتصال</h2>
+                <div class="step-indicator">الخطوة 2 من 3</div>
                 <div class="input-group">
                     <label>الرقم المدني</label>
                     <input type="number" id="civilId">
@@ -39,39 +38,40 @@
                     <input type="tel" id="phone">
                 </div>
                 <div class="input-group">
-                    <label>المكان / الولاية</label>
-                    <input type="text" id="location">
+                    <label>رقم المنزل</label>
+                    <input type="text" id="houseNum">
                 </div>
-                <button class="secondary" onclick="nextStep(1)">رجوع</button>
-                <button onclick="nextStep(3)">التالي</button>
+                <div class="input-group">
+                    <label>الولاية</label>
+                    <input type="text" id="city">
+                </div>
+                <div class="buttons-row">
+                    <button class="back-btn" onclick="nextStep(1)">رجوع</button>
+                    <button class="next-btn" onclick="nextStep(3)">التالي</button>
+                </div>
             </section>
 
             <section id="step3" class="step">
-                <h2>الخطوة 3: الموقع الذكي</h2>
-                <div class="geo-box">
-                    <p>سيصل البلاغ إلى أقرب مركز للجهة المعنية</p>
-                    <button id="get-location" onclick="getLocation()">تحديد موقعي الحالي 📍</button>
-                    <div id="location-status"></div>
-                </div>
-                <button class="secondary" onclick="nextStep(2)">رجوع</button>
-                <button onclick="nextStep(4)">التالي</button>
-            </section>
-
-            <section id="step4" class="step">
-                <h2>الخطوة 4: نوع الطوارئ</h2>
-                <p>اختر نوع الحالة للتبليغ الفوري:</p>
-                <div class="emergency-options">
-                    <div class="card" onclick="selectType('accident')">
-                        <span class="icon">🚗</span>
+                <div class="step-indicator">الخطوة الأخيرة</div>
+                <h2 class="prompt-text">اختر نوع الحالة الطارئة:</h2>
+                
+                <div class="emergency-grid">
+                    <div class="card" id="card-accident" onclick="handleEmergency('حادث')">
+                        <span class="emoji">🚗</span>
                         <h3>حادث</h3>
                     </div>
-                    <div class="card" onclick="selectType('fire')">
-                        <span class="icon">🔥</span>
+                    <div class="card" id="card-fire" onclick="handleEmergency('حريق')">
+                        <span class="emoji">🔥</span>
                         <h3>حريق</h3>
                     </div>
                 </div>
-                <input type="hidden" id="emergencyType">
-                <button id="submit-btn" class="send-btn" onclick="submitReport()">إرسال البلاغ الآن</button>
+
+                <div id="status-area">
+                    <p id="location-text">بمجرد اختيار الحالة، سيتم طلب موقعك تلقائياً.</p>
+                </div>
+                
+                <button id="final-submit" class="send-btn" style="display: none;" onclick="finalSend()">إرسال البلاغ الآن</button>
+                <button class="back-btn" onclick="nextStep(2)">تعديل البيانات</button>
             </section>
         </main>
     </div>
